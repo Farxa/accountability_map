@@ -1,0 +1,93 @@
+/* The top bar: brand, search, the three page tabs and the layer tabs. */
+
+#ui-layer {
+  position: fixed; inset: 0; pointer-events: none; z-index: var(--z-ui);
+  & > * { pointer-events: auto }
+  &::before {   /* a solid strip, so the bar stays readable when the map is zoomed under it */
+    content: ""; position: fixed; inset: 0 0 auto; block-size: var(--topbar-h); background: var(--canvas); border-block-end: var(--hairline);
+  }
+}
+
+#site-brand {
+  position: fixed; inset-inline-start: 26px; inset-block-start: 26px; z-index: var(--z-bar);
+  & .logo {
+    font-size: var(--fs-21); letter-spacing: var(--tracking-caps); font-weight: 500; margin-block-end: 7px; color: var(--purple);
+    & i { font-style: normal; color: var(--coral) }
+  }
+  & .mono { color: var(--mute); font-size: var(--fs-10p5) }
+}
+
+/* page tabs: the whole padded pill is the click target */
+#view-tabs {
+  position: fixed; inset-inline-end: 14px; inset-block-start: 18px; display: flex; z-index: var(--z-bar);
+  & button {
+    cursor: pointer; color: var(--mute); padding: 13px 16px; border-radius: var(--radius-pill); user-select: none;
+    letter-spacing: inherit; text-transform: inherit; text-align: start;
+    transition: background var(--dur-fast), color var(--dur-fast);
+    &:hover { color: var(--purple); background: var(--lav-bg) }
+    &:focus-visible { outline-offset: -2px }
+    &.active {
+      color: var(--purple);
+      &::before { content: ""; display: inline-block; inline-size: 6px; block-size: 6px; border-radius: 50%; background: var(--coral); margin-inline-end: 8px; vertical-align: 1px }
+    }
+  }
+}
+
+#search-box {
+  position: fixed; inset-block-start: 30px; inset-inline-start: var(--map-center-x); transform: translateX(-50%); inline-size: 340px;
+  display: flex; gap: 10px; align-items: center; padding-block-end: 7px; border-block-end: var(--hairline-strong); z-index: var(--z-bar);
+  & .search-hint { color: var(--dim) }
+  & input {
+    flex: 1;
+    &::placeholder { color: var(--dim) }
+  }
+  & #search-results {
+    position: absolute; inset-block-start: 100%; inset-inline: 0; display: none; background: var(--bg); border: var(--hairline-strong); box-shadow: var(--shadow-pop); z-index: var(--z-pop);
+    & button {
+      display: flex; gap: 10px; align-items: center; inline-size: 100%; text-align: left; padding: 8px 10px; font-size: var(--fs-13p5);
+      &:hover, &.active { background: var(--lav-bg) }
+    }
+    & i { inline-size: 8px; block-size: 8px; border-radius: 50%; display: inline-block }
+  }
+}
+
+/* layer tabs, above the map */
+#layer-tabs {
+  position: fixed; inset-block-start: 68px; inset-inline-start: var(--map-center-x); transform: translateX(-50%); display: flex; gap: 2px; z-index: var(--z-float);
+  & button {
+    padding: 9px 12px; border-radius: var(--radius-pill); color: var(--mute); letter-spacing: .1em; white-space: nowrap;
+    &::before { content: "○ " }
+    &:hover { color: var(--purple) }
+    &.active { background: var(--purple); color: var(--bg); &::before { content: "● " } }
+  }
+  @media (width <= 1320px) {
+    inset-block-start: 78px;
+    & button { padding: 8px; letter-spacing: .05em; font-size: var(--fs-10) }
+  }
+}
+
+/* phones: brand and search on two rows, the layer tabs scrolling sideways; the page tabs move to the bottom tab bar */
+@media (width <= 900px) {
+  #view-tabs { display: none }
+  #site-brand {
+    inset: 10px auto auto 14px;
+    & .logo { font-size: var(--fs-15); margin: 0 }
+    & .mono { display: none }
+  }
+  #search-box {
+    inset-block-start: 38px; inset-inline: 14px; inline-size: auto; transform: none; padding-block-end: 6px;
+    & input { font-size: var(--fs-16); padding-block: 4px }   /* 16px keeps phones from zooming the page when the field is focused */
+    & #search-results button { padding-block: 12px }
+  }
+  #layer-tabs {
+    inset-block-start: 78px; inset-inline: 0; transform: none; padding-inline: 14px; overflow-x: auto; scrollbar-width: none;
+    & button { flex: none; padding: 8px 11px; letter-spacing: .05em; font-size: var(--fs-10) }
+  }
+}
+
+/* a phone on its side: brand and search share a row, so the map gets the height */
+@media (width <= 900px) and (height <= 500px) {
+  #site-brand { inset-block-start: 10px }
+  #search-box { inset-block-start: 6px; inset-inline: 240px 14px }
+  #layer-tabs { inset-block-start: 46px }
+}

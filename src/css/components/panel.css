@@ -1,0 +1,106 @@
+/* The right panel: the overview, a category, a country, and the subject card. */
+
+#detail-panel {
+  position: fixed; inset: var(--topbar-h) 0 0 auto; inline-size: var(--panel-w); padding: 0 30px 56px; overflow-y: auto;
+  background: linear-gradient(270deg, var(--bg) 0, var(--bg) 86%, transparent);   /* fades into the map */
+  z-index: var(--z-side);
+  @media (width <= 900px) { inset: var(--topbar-h) 0 var(--tabbar-h); inline-size: auto; padding: 0 18px 24px; background: var(--bg) }   /* the Details page */
+}
+
+/* header row, titles */
+.panel-header {
+  display: flex; justify-content: space-between; color: var(--mute); margin-block-start: 8px;
+  & .back-button { color: var(--purple); letter-spacing: var(--tracking-caps); padding: 8px 10px; margin: -8px -10px -8px 0; border-radius: 6px; &:hover { background: var(--lav-bg) } }
+}
+.page-title {
+  text-wrap: balance; font-weight: 300; font-size: var(--fs-45); line-height: 1.02; letter-spacing: -.012em; margin: 18px 0 12px; color: var(--head);
+  &.page-title--small { font-size: var(--fs-36) }
+  @media (width <= 1180px) { font-size: var(--fs-40) }
+  @media (width <= 900px) { font-size: var(--fs-36) }
+}
+.subtitle { font-size: var(--fs-16p5); line-height: 1.4; color: var(--ink); margin: 0 0 6px; & b { font-weight: 500 } }
+
+/* big numbers: three in a row (a country, a category), or one per line with a sentence (the overview) */
+.stats { display: flex; gap: 24px; margin: 26px 0 22px; @media (width <= 900px) { gap: 14px } }
+.stat {
+  & b {
+    display: block; font-weight: 300; font-size: var(--fs-40); line-height: 1; margin-block-end: 8px; color: var(--head);
+    & small { font-size: var(--fs-16); color: var(--dim); margin-inline-start: 2px; font-weight: 400 }
+  }
+  & span {
+    color: var(--mute); line-height: 1.5; font-size: var(--fs-10); display: block; max-inline-size: 112px;
+    &.plain-label {   /* a plain sentence instead of a mono caption */
+      font: var(--fs-12p5) / 1.4 var(--font-sans); letter-spacing: 0; text-transform: none; color: var(--mute); max-inline-size: 108px;
+      & i { display: block; font-style: normal; color: var(--ink); font-weight: 500 }
+    }
+  }
+  &.complicity b { color: var(--cp) }
+}
+.figure {
+  display: flex; align-items: center; gap: 14px; margin: 6px 0 20px;
+  & b { min-inline-size: 84px; font-weight: 300; font-size: var(--fs-46); line-height: .95; color: var(--cp) }
+  &.figure--recognition b { color: var(--head) }
+  & span {
+    color: var(--mute); line-height: 1.5; padding-block-end: 3px; max-inline-size: 230px; font-size: var(--fs-10);
+    &.plain-label { font: var(--fs-14) / 1.4 var(--font-sans); letter-spacing: 0; text-transform: none; color: var(--ink); max-inline-size: 290px; padding: 0 }
+  }
+}
+.figures { margin: 24px 0 22px; & .figure { margin: 0 0 14px } }
+
+/* running text */
+.small-heading  { margin: 20px 0 9px }
+.fine-print { font-size: var(--fs-13); line-height: 1.55; color: var(--dim); margin: 22px 0 }
+.card-footer { color: var(--dim); margin-block-start: 26px; line-height: 1.7 }
+.state-list  { font-size: var(--fs-14p5); line-height: 1.9; color: var(--ink); margin: 0 0 6px }
+.panel-body {
+  & p { font-size: var(--fs-16); line-height: 1.5; color: var(--ink); margin: 0 0 16px; & b { font-weight: 500; color: var(--purple) } }
+}
+.badges { margin-block-start: 12px }
+.badge {
+  display: inline-block; padding: 3px 8px; border: var(--hairline-strong); margin: 0 8px 8px 0; color: var(--mute);
+  &.badge--marked { color: var(--flag); border-color: var(--flag) }
+}
+
+/* a country's page: action and complicity sections, one block per category */
+.section-heading {
+  display: flex; justify-content: space-between; align-items: baseline; margin: 30px 0 4px; padding-block-start: 14px; border-block-start: var(--hairline-strong);
+  & b { font-weight: 300; font-size: var(--fs-28); color: var(--head) }
+  & .mono { color: var(--mute) }
+  &.complicity { border-block-start: 2px solid var(--cp); & b { color: var(--cp) } }
+}
+.exposure-figures {
+  display: flex; gap: 18px; flex-wrap: wrap; color: var(--mute); font-size: var(--fs-10); margin: 6px 0 4px; line-height: 1.7;
+  & b { color: var(--ink); font-weight: 500 }
+}
+.category-block {
+  border-block-start: var(--hairline); padding: 11px 0 10px;
+  & h4 { display: flex; justify-content: space-between; align-items: center; margin: 0 0 4px; font-weight: 400 }
+  &.category-block--subnational h4 .mono { color: var(--dim) }   /* subnational: shown, not counted */
+}
+.pips {
+  display: flex; align-items: center; gap: 3px; font: var(--fs-12) var(--font-mono); color: var(--ink);
+  & span { margin-inline-start: 8px; min-inline-size: 36px; text-align: right }
+}
+.pip { display: inline-block; inline-size: 15px; block-size: 6px; background: var(--line) }
+.score-change { color: var(--flag) }   /* a score changed from the tracker's */
+.adjustment-note { font-size: var(--fs-12p5); line-height: 1.45; color: var(--flag); margin: 4px 0; & a { color: var(--flag) } }
+.verbatim { font-size: var(--fs-13); line-height: 1.55; color: var(--mute); margin: 8px 0 4px; white-space: pre-wrap }
+.empty-note { font-size: var(--fs-12p5); color: var(--dim) }
+
+/* a complicity entry */
+.entry {
+  margin: 9px 0 11px; padding-inline-start: 11px; border-inline-start: 2px solid var(--cp);
+  & .entry-head { color: var(--cp); font-size: var(--fs-9p5); margin-block-end: 3px; line-height: 1.6; & b { font-weight: 500; color: var(--head) } }
+  & .entry-text { font-size: var(--fs-13); line-height: 1.5; color: var(--ink) }
+  & .entry-why { font-size: var(--fs-12); color: var(--flag); margin-block-start: 3px; line-height: 1.4 }
+  &.not-counted { border-inline-start-color: var(--line2); opacity: .65; & .entry-head { color: var(--dim) } }   /* shown, not counted */
+}
+
+/* the card for the subject of the index */
+.subject-card {
+  & h3 { font-weight: 400; margin: 26px 0 8px; color: var(--mute) }
+  & .card-item {
+    font-size: var(--fs-14); line-height: 1.55; color: var(--ink); margin: 0 0 11px; padding-inline-start: 11px; border-inline-start: var(--hairline-strong);
+    & .source-link { margin-inline-end: 10px }
+  }
+}

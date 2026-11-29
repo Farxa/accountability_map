@@ -1,0 +1,16 @@
+/* A minimal reset: only what the page relies on, at zero specificity where it can be. */
+*, *::before, *::after { box-sizing: border-box }
+:where(html, body) { margin: 0 }
+:where(a) { color: inherit }
+:where(button) { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer }
+[hidden] { display: none !important }
+
+:where(a, button, [tabindex]):focus-visible { outline: 2px solid var(--violet); outline-offset: 2px }
+
+/* scrollbars: thin and quiet wherever something scrolls */
+:where(#rail, #detail-panel, .source-list) { scrollbar-width: thin; scrollbar-color: var(--line2) transparent }
+
+/* people who ask for less motion get none */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important }
+}

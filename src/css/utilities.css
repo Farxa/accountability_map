@@ -1,0 +1,5 @@
+/* Single-purpose helpers. They sit in the last layer so they win over component rules, replacing inline styles in the script's markup. */
+.text-complicity   { color: var(--cp) }
+.text-recognises   { color: var(--r-yes-text) }
+.text-marked { color: var(--flag) }
+.subject-dot { background: var(--violet) }

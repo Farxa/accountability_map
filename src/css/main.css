@@ -1,0 +1,37 @@
+/*
+ * Accountability map: stylesheet entry point.
+ *
+ * Source layout (each file is one cascade layer, declared below in priority order, lowest first):
+ *   tokens      tokens.css         design tokens: colour, type, shape, motion, layout metrics, stacking. Raw values are defined once, here
+ *   reset       reset.css          a minimal modern reset
+ *   base        base.css           page defaults and the typographic roles and small atoms shared by every component
+ *   components  components/*.css   one file per area of the page: map, topbar, rail, panel, mobile (the tab bar, the selection card and the key strip) and lock (the passphrase card on the published page)
+ *   views       views.css          the full-page views: the table of all countries and "How it works"
+ *   utilities   utilities.css      single-purpose helpers that must win over components
+ *
+ * Because layers decide priority, no selector needs extra specificity to override another one.
+ * The build (scripts/assemble_html.py) inlines the imports below into the page, so the delivered page stays one file;
+ * this file also works as-is in a browser: <link rel="stylesheet" href="css/main.css">.
+ *
+ * Conventions
+ *   - One breakpoint: phones and small tablets are (width <= 900px). There the page shows one screen at a time instead of the map with two side panels; each component
+ *     adapts in a nested @media block, and the screens themselves are in components/mobile.css. The 1180px block in tokens.css only narrows the side panels.
+ *   - Values live in tokens.css. The JavaScript reads the data-colour tokens (--c-*, --k-*, --r-*) and the layout metrics (--rail-w, --panel-w, --stage-top) from there.
+ *   - Names are plain words in kebab-case. Ids name a unique part of the page (#detail-panel, #key-list, #search-input). A component's own parts
+ *     are prefixed with its name (.category-tab, .category-tab-label, .category-count) and a variant of it is a modifier with -- (.page-title--small,
+ *     .category-block--subnational). State classes set by the script are global words: .active .dimmed .selected .marked .not-counted .not-scored.
+ *   - Layout of the map shell is physical (a left rail and a right panel around a map that is never mirrored); spacing inside components uses logical properties.
+ */
+@layer tokens, reset, base, components, views, utilities;
+
+@import url("tokens.css") layer(tokens);
+@import url("reset.css") layer(reset);
+@import url("base.css") layer(base);
+@import url("components/map.css") layer(components);
+@import url("components/topbar.css") layer(components);
+@import url("components/rail.css") layer(components);
+@import url("components/panel.css") layer(components);
+@import url("components/mobile.css") layer(components);
+@import url("components/lock.css") layer(components);
+@import url("views.css") layer(views);
+@import url("utilities.css") layer(utilities);

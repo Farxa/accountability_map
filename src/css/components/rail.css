@@ -1,0 +1,79 @@
+/* The left rail: the key, the marks, and the categories. */
+
+#rail {
+  position: fixed; inset: var(--stage-top) auto 0 0; inline-size: var(--rail-w); padding: 0 24px 44px 26px; overflow-y: auto;
+  background: linear-gradient(90deg, var(--bg) 0, var(--bg) 84%, transparent);   /* fades into the map */
+  z-index: var(--z-side);
+  @media (width <= 900px) { inset: var(--topbar-h) 0 var(--tabbar-h); inline-size: auto; padding: 12px 18px 24px; background: var(--bg) }   /* the Explore page */
+}
+
+/* section headings */
+.rail-heading {
+  margin: 24px 0 8px; padding-block-start: 12px; border-block-start: var(--hairline); color: var(--dim);
+  &.rail-heading--first { margin-block-start: 4px; padding-block-start: 0; border-block-start: 0 }
+}
+.heading-with-count { display: flex; gap: 16px; font-size: var(--fs-10); letter-spacing: .1em }   /* a heading with a second label beside it */
+.rail-note { font-size: var(--fs-12p5); line-height: 1.45; color: var(--mute); margin: 10px 0 6px }
+
+/* the key and the marks: a list of colour swatches with counts; clicking one highlights it */
+.key-list {
+  list-style: none; margin: 0; padding: 0;
+  & li {
+    display: flex; align-items: center; gap: 11px; padding-block: 5px; cursor: pointer; font-size: var(--fs-14p5); color: var(--ink); line-height: 1.25;
+    @media (width <= 900px) { padding-block: 10px }   /* finger-sized rows */
+    & i {
+      inline-size: 11px; block-size: 11px; border-radius: 50%; flex: none; box-shadow: var(--shadow-ring);
+      &.dashed-swatch { inline-size: 13px; block-size: 13px; background: transparent; box-shadow: none; border: 2px dotted var(--purple) }   /* the dashed-outline mark */
+    }
+    & span {
+      flex: 1;
+      & em { display: block; font-style: normal; font-size: var(--fs-11p5); color: var(--dim); line-height: 1.3; margin-block-start: 1px; font-weight: 400 }
+    }
+    & b { color: var(--dim); font-weight: 400; letter-spacing: .05em }
+    &.active { color: var(--purple); font-weight: 500 }
+  }
+  &:has(li.active) li:not(.active) { opacity: .4 }   /* while something is highlighted, the rest of the key steps back */
+  &.mark-list { margin-block-start: 2px }
+}
+
+/* the categories: file-folder tabs, grouped */
+.category-tabs { list-style: none; margin: 10px 0 0; padding: 0 }
+.category-group {
+  display: flex; align-items: center; justify-content: space-between; margin: 18px 0 8px; color: var(--mute); font-size: var(--fs-10);
+  &:first-child { margin-block-start: 6px }
+  & .swatches { display: flex; gap: 2px; & i { display: block; inline-size: 15px; block-size: 6px } }
+}
+.category-tab {
+  position: relative; block-size: 37px; cursor: pointer;
+  &::before { content: ""; position: absolute; inset-inline: 0; inset-block-end: 0; border-block-end: var(--hairline) }
+  &::after  { content: ""; position: absolute; inset-inline-start: 0; inset-block-end: 0; inline-size: 8px; block-size: 8px; border-inline-start: var(--hairline-strong) }
+  & .category-tab-label {
+    position: absolute; inset-block-end: 0; inset-inline-start: var(--off, 0px); display: flex; gap: 11px; align-items: baseline;
+    padding: 5px 15px 4px 12px; border: var(--hairline-strong); border-block-end: 0; border-radius: 6px 11px 0 0;
+    background: var(--bg); font-size: var(--fs-14); color: var(--ink); white-space: nowrap;
+    & .category-count { font: var(--fs-10p5) var(--font-mono); color: var(--dim); letter-spacing: .04em }
+    & em { font-style: normal; color: var(--dim); font-size: var(--fs-11) }
+  }
+  &:hover .category-tab-label { color: var(--purple); border-color: var(--violet) }
+  &.active {
+    & .category-tab-label { color: var(--purple); border-color: var(--purple); background: var(--lav-bg) }
+    &::before { border-block-end-color: var(--purple) }
+  }
+}
+
+/* an open category: its description, its checks and its sources */
+.category-detail {
+  margin: 6px 0 12px 2px; padding: 2px 0 2px 12px; border-inline-start: 2px solid var(--purple); font-size: var(--fs-12p5); line-height: 1.5; color: var(--mute);
+  & p { margin: 0 0 8px }
+  & .category-stats { font: var(--fs-11) / 1.6 var(--font-mono); color: var(--dim) }
+  & .sources-heading { margin: 12px 0 2px; color: var(--mute); font-size: var(--fs-10) }
+  & .source-list {
+    list-style: none; margin: 0 0 4px; padding: 0; max-block-size: 168px; overflow-y: auto;
+    & li {
+      display: flex; flex-wrap: wrap; gap: 2px 8px; align-items: baseline; padding-block: 3px; border-block-end: var(--hairline);
+      font-size: var(--fs-12p5); color: var(--ink);
+    }
+    & .source-link { margin-block-start: 0; text-transform: none; letter-spacing: .02em; font-size: var(--fs-11) }
+  }
+  & .fine-print--small { font-size: var(--fs-11p5); line-height: 1.45; color: var(--dim); margin: 8px 0 0 }
+}

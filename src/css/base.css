@@ -1,0 +1,36 @@
+/* Page defaults, the typographic roles and the small atoms that several components share. */
+html, body { block-size: 100%; background: var(--bg); color: var(--ink); font-family: var(--font-sans); overflow: hidden; -webkit-font-smoothing: antialiased }
+
+/* role: small mono caps, for labels, captions and controls */
+.mono { font-family: var(--font-mono); text-transform: uppercase; letter-spacing: var(--tracking-caps); font-size: var(--fs-11); font-weight: 400 }
+.muted { color: var(--mute) }
+
+hr { border: 0; border-block-start: var(--hairline); margin: 20px 0 }
+details { margin-block: 6px }
+summary {
+  cursor: pointer; color: var(--dim); list-style: none;
+  &::-webkit-details-marker { display: none }
+  &::before { content: "+ "; color: var(--mute) }
+}
+details[open] > summary::before { content: "– " }
+
+/* atom: a small square of colour (the fill is set by the script) */
+.swatch { display: inline-block; inline-size: 11px; block-size: 11px; margin-inline-end: 9px; vertical-align: -1px; box-shadow: var(--shadow-ring) }
+.swatch--small { inline-size: 9px; block-size: 9px }
+
+/* atoms: an in-text link that opens a country, and a link to a source */
+.inline-link {
+  cursor: pointer; border-block-end: var(--hairline-strong);
+  &:hover { color: var(--purple); border-color: var(--purple) }
+}
+.source-link {
+  font: var(--fs-10) var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--mute); text-decoration: none;
+  border-block-end: var(--hairline-strong); display: inline-block; margin-block-start: 4px;
+  &:hover { color: var(--purple); border-color: var(--purple) }
+}
+
+/* atom: the quiet mono text input used by the search box and the table filter */
+:is(#search-box, .index-filter-bar) input {
+  background: none; border: 0; outline: 0; color: var(--ink);
+  font: var(--fs-11) var(--font-mono); letter-spacing: var(--tracking-caps); text-transform: uppercase;
+}

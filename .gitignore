@@ -1,0 +1,30 @@
+# Everything is private unless it is listed below, so a new file is never published by accident.
+# Keep these rules simple: exact paths and dir/** only (scripts/check_public.py, a local tool, reads them and refuses anything else).
+*
+
+# --- published: the workflow that deploys the page
+!/.gitignore
+!/.github/
+!/.github/workflows/
+!/.github/workflows/pages.yml
+
+# --- published: the page, and the one script the workflow runs to put it together
+!/src/
+!/src/index.html
+!/src/lock-preview-desktop.jpg
+!/src/lock-preview-phone.jpg
+!/src/css/
+!/src/css/**
+!/src/js/
+!/src/js/**
+!/scripts/
+!/scripts/assemble_html.py
+
+# --- published: the dataset, encrypted. Never the plain data.
+!/site/
+!/site/data.enc.json
+
+# --- never, even inside a published folder
+.DS_Store
+__pycache__/
+*.pyc

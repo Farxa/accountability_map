@@ -1,0 +1,69 @@
+/* The map and everything drawn on or over it: outlines, country labels, zoom buttons and the small-countries box. */
+
+#map {
+  position: fixed; inset: 0; inline-size: 100%; block-size: 100%; display: block;
+  background: var(--canvas); cursor: grab; touch-action: none; z-index: var(--z-map);
+  &.dragging { cursor: grabbing }
+}
+#sphere { fill: var(--canvas); stroke: var(--line); stroke-width: 1px; vector-effect: non-scaling-stroke }
+#graticule   { fill: none; stroke: var(--grat); stroke-width: 1px; vector-effect: non-scaling-stroke }
+.stripe-line { stroke: var(--cp); stroke-width: 1.8px }   /* the stripes of "acts, but also supplies" */
+
+/* one outline per country or territory. The state classes are set by the script. */
+.outline {
+  stroke: var(--bg); stroke-width: .6px; vector-effect: non-scaling-stroke; cursor: pointer; transition: opacity var(--dur-base);
+  &.not-scored         { cursor: default }                                                  /* not scored */
+  &.is-subject { stroke: var(--violet); stroke-width: 1px }                         /* Isrl: the subject of the index */
+  &.dimmed        { opacity: .2 }
+  &.marked         { stroke: var(--purple); stroke-width: 1px; stroke-dasharray: 3 2 } /* needs validating */
+  &:hover      { stroke: var(--purple); stroke-width: 1.2px; stroke-dasharray: none }
+  &.selected        { stroke: var(--purple); stroke-width: 2.2px; stroke-dasharray: none }
+}
+.stripes { pointer-events: none; stroke: none; fill: url(#stripe-pattern) }
+
+/* country labels */
+#map-labels { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: var(--z-chips) }
+.map-label {
+  position: absolute; transform: translate(-50%, -50%);
+  padding: 3px 7px; border: var(--hairline-strong); border-radius: 4px; background: var(--glass); box-shadow: var(--shadow-chip);
+  font: var(--fs-11) / 1.25 var(--font-mono); letter-spacing: .05em; text-transform: uppercase; white-space: nowrap; color: var(--ink);
+  &.marked { border-style: dashed }
+}
+
+/* zoom buttons */
+#zoom-controls {
+  position: fixed; inset-inline-start: calc(var(--rail-w) + 6px); inset-block-start: 112px;
+  display: flex; flex-direction: column; border: var(--hairline-strong); background: var(--glass); z-index: var(--z-float);
+  & button {
+    display: block; inline-size: 36px; block-size: 34px; color: var(--mute); font-size: var(--fs-16); border-block-end: var(--hairline);
+    &:last-child { border-block-end: 0 }
+    &:hover { color: var(--purple); background: var(--lav-bg) }
+  }
+}
+
+/* the small-countries box: sits under the map (the script sets its top) and is centred on the map area */
+#small-states {
+  position: fixed; inset-block-start: 70vh; inset-inline-start: var(--map-center-x); transform: translateX(-50%);
+  inline-size: min(620px, calc(100vw - var(--rail-w) - var(--panel-w) - 40px));
+  padding: 8px 10px 10px; background: var(--glass-canvas); border-radius: 6px; text-align: center; z-index: var(--z-float);
+  & .tiles-heading { color: var(--mute); font-size: var(--fs-9p5); margin-block-end: 7px; line-height: 1.5 }
+  & .tile-grid { display: flex; flex-wrap: wrap; gap: var(--tile-gap); justify-content: center }
+}
+.small-state-tile {
+  inline-size: var(--tile-w); block-size: var(--tile-h); border-radius: 2px; border: 1px solid var(--ring-soft);
+  font: var(--fs-9) var(--font-mono); letter-spacing: .04em; color: var(--ink);
+  &.dimmed   { opacity: .25 }
+  &.marked    { border: 1px dashed var(--purple) }
+  &.selected   { border: 2px solid var(--purple) }
+  &:hover { border-color: var(--purple) }
+}
+
+/* phones: the zoom buttons sit under the layer tabs, and the small-countries tiles are one row you scroll sideways */
+@media (width <= 900px) {
+  #zoom-controls { inset-inline-start: 10px; inset-block-start: calc(var(--topbar-h) + 8px) }
+  #small-states {
+    padding-block: 6px;
+    & .tile-grid { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scrollbar-width: none }
+  }
+  .small-state-tile { flex: none }
+}

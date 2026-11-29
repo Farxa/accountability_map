@@ -1,0 +1,51 @@
+/* Phones and small tablets: one screen at a time, switched by the tab bar. Wider windows never see any of this.
+   The script sets body[data-screen] to map | explore | detail | index | method. */
+
+#tab-bar, #selection-card, #key-strip { display: none }
+
+@media (width <= 900px) {
+  /* the pages other than the map hide the map furniture (it keeps its size, so the map is ready when you come back) */
+  body[data-screen="explore"] :is(#map, #map-labels, #layer-tabs, #small-states, #zoom-controls),
+  body[data-screen="detail"]  :is(#map, #map-labels, #layer-tabs, #small-states, #zoom-controls) { visibility: hidden }
+  body[data-screen="map"]     :is(#rail, #detail-panel) { display: none }
+  body[data-screen="explore"] :is(#detail-panel, #selection-card, #key-strip) { display: none }
+  body[data-screen="detail"]  :is(#rail, #selection-card, #key-strip) { display: none }
+  body:is([data-screen="index"], [data-screen="method"]) :is(#rail, #detail-panel, #selection-card, #key-strip, #layer-tabs) { display: none }
+  body:not([data-screen="map"]) { --topbar-h: 82px }   /* the layer tabs only belong to the map */
+
+  /* bottom tab bar */
+  #tab-bar {
+    position: fixed; inset: auto 0 0; block-size: var(--tabbar-h); display: flex; background: var(--bg); border-block-start: var(--hairline); z-index: var(--z-bar);
+    & button {
+      flex: 1; padding: 6px 2px; font: var(--fs-9p5) / 1.25 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--mute);
+      &.active { color: var(--purple); box-shadow: inset 0 2px 0 var(--purple) }
+    }
+  }
+
+  /* the key, as a strip you can scroll sideways: tap a colour to highlight it */
+  #key-strip {
+    position: fixed; inset: auto 0 var(--tabbar-h); block-size: var(--keystrip-h); display: flex; align-items: center; gap: 6px; margin: 0; padding: 0 12px; list-style: none;
+    overflow-x: auto; scrollbar-width: none; background: var(--glass); border-block-start: var(--hairline); z-index: var(--z-float);
+    & li {
+      flex: none; display: flex; align-items: center; gap: 6px; padding: 7px 11px; border: var(--hairline-strong); border-radius: var(--radius-pill);
+      background: var(--bg); font-size: var(--fs-12); color: var(--ink); white-space: nowrap;
+      & i { inline-size: 10px; block-size: 10px; border-radius: 50%; box-shadow: var(--shadow-ring); &.dashed-swatch { background: transparent; box-shadow: none; border: 2px dotted var(--purple) } }
+      &.active { color: var(--purple); border-color: var(--purple); font-weight: 500 }
+    }
+    &:has(li.active) li:not(.active) { opacity: .5 }
+  }
+
+  /* what is selected on the map: tap for its page */
+  #selection-card {
+    position: fixed; inset-inline: 10px; inset-block-end: calc(var(--tabbar-h) + var(--keystrip-h) + 8px); display: flex; align-items: center; gap: 10px;
+    padding: 10px 10px 10px 14px; background: var(--bg); border: var(--hairline-strong); border-radius: 12px; box-shadow: var(--shadow-pop); z-index: var(--z-float);
+    & .card-text { flex: 1; min-inline-size: 0; & b { display: block; font-weight: 500; font-size: var(--fs-16); color: var(--head) } & span { font-size: var(--fs-13); color: var(--mute) } }
+    & .card-details-button { padding: 9px 14px; border-radius: var(--radius-pill); background: var(--purple); color: var(--bg); font: var(--fs-11) var(--font-mono); letter-spacing: .1em; text-transform: uppercase }
+    & .card-clear-button { inline-size: 36px; block-size: 36px; border-radius: 50%; color: var(--mute); font-size: var(--fs-16); &:hover { background: var(--lav-bg) } }
+  }
+}
+
+@media (width <= 900px) and (height <= 500px) {
+  #key-strip { display: none }
+  body:not([data-screen="map"]) { --topbar-h: 52px }
+}

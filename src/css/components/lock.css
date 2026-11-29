@@ -1,0 +1,42 @@
+/* The lock card: shown on the published page until the visitor types the passphrase (src/js/unlock.js). */
+#lock-card {
+  position: fixed; inset: 0; z-index: var(--z-lock); overflow: hidden;
+  display: grid; place-items: center; padding: 16px;
+  background: var(--canvas);
+
+  /* A tiny picture of the real page (64x40 px on a desktop), enlarged and blurred. It is soft because it has almost no detail,
+     not because a sharp one is hidden behind it. The edge reaches past the window so the blur does not fade at the border. */
+  &::before {
+    content: ""; position: absolute; inset: -5%;
+    background: var(--lock-preview-desktop) center / cover no-repeat;
+    filter: blur(var(--lock-blur));
+  }
+  @media (width <= 900px) { &::before { background-image: var(--lock-preview-phone) } }
+
+  &[hidden] { display: none }
+
+  & form {
+    position: relative;   /* above the preview */
+    inline-size: min(100%, 380px);
+    display: grid; gap: 12px;
+    padding: 28px 24px 24px;
+    background: var(--bg); border: var(--hairline-strong); border-radius: var(--radius-card);
+    box-shadow: var(--shadow-pop);
+  }
+  & .logo { font-size: var(--fs-16); font-weight: 600; color: var(--head); letter-spacing: var(--tracking-caps) }
+  & .logo i { color: var(--coral); font-style: normal }
+  & p { margin: 0; font-size: var(--fs-14); line-height: 1.5; color: var(--mute) }
+  & input {
+    inline-size: 100%; padding: 11px 12px;
+    font: inherit; font-size: var(--fs-16); color: var(--ink);   /* 16px keeps iOS from zooming the page when the field is focused */
+    background: var(--bg); border: var(--hairline-strong); border-radius: var(--radius-field);
+    &:focus-visible { outline: 2px solid var(--violet); outline-offset: 1px }
+  }
+  & button {
+    padding: 11px 14px; font: inherit; font-size: var(--fs-14); font-weight: 600;
+    color: var(--bg); background: var(--purple); border: 0; border-radius: var(--radius-field); cursor: pointer;
+    &:disabled { opacity: .55; cursor: default }
+    &:focus-visible { outline: 2px solid var(--violet); outline-offset: 2px }
+  }
+  & .message { min-block-size: 1.4em; font-size: var(--fs-13); color: var(--r-no) }
+}

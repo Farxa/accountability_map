@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Accountability Map — MVP prototype</title>
+<script>
+  // Lets a test (or a person with the console closed) see that the script failed: the message is written onto <html data-error>.
+  window.addEventListener('error', e => document.documentElement.setAttribute('data-error', (e.message || '') + ' @' + (e.lineno || '')));
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/*__CSS__*/
+</style>
+<style>
+/* The blurred picture behind the lock card: a tiny screenshot of the real page. */
+:root { --lock-preview-desktop: url("/*__PREVIEW_DESKTOP__*/"); --lock-preview-phone: url("/*__PREVIEW_PHONE__*/"); }
+</style>
+</head>
+<!--
+  Page shell. The markup is static; src/js/ fills it in.
+  The placeholders in comments (CSS, JS, DATA, PREVIEW) are replaced by scripts/assemble_html.py, so the delivered page is one file.
+-->
+<body>
+
+<!-- The map: the sphere and graticule, one <path> per outline in #outline-layer, stripes in #stripe-layer. #map-labels holds the labels drawn over it. -->
+<svg id="map" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMinYMin meet" role="img"
+     aria-label="World map coloured by what each country does about Isrl's conduct and what it supplies to it">
+  <defs>
+    <pattern id="stripe-pattern" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line class="stripe-line" x1="0" y1="0" x2="0" y2="5"/>
+    </pattern>
+  </defs>
+  <path id="sphere"></path>
+  <path id="graticule"></path>
+  <g id="outline-layer"></g>
+  <g id="stripe-layer"></g>
+</svg>
+<div id="map-labels"></div>
+
+<div id="ui-layer">
+  <!-- Top bar -->
+  <div id="site-brand">
+    <div class="logo">ACCOUNTABILITY<i>.</i>MAP</div>
+    <div class="mono">INTERNAL PROTOTYPE</div>
+  </div>
+  <div id="search-box">
+    <span class="search-hint mono">/</span>
+    <input id="search-input" type="text" aria-label="Search for a country" placeholder="SEARCH A COUNTRY…" autocomplete="off" spellcheck="false">
+    <div id="search-results"></div>
+  </div>
+  <nav id="view-tabs" class="mono" aria-label="Views">
+    <button type="button" data-view="map" class="active">MAP</button>
+    <button type="button" data-view="index">INDEX</button>
+    <button type="button" data-view="method">HOW IT WORKS</button>
+  </nav>
+
+  <!-- Left rail: the key, the "needs validating" mark, the ten categories -->
+  <aside id="rail">
+    <div class="rail-heading mono rail-heading--first heading-with-count" id="key-heading"><span>CLICK TO HIGHLIGHT</span><span>COUNTRIES</span></div>
+    <ul class="key-list" id="key-list"></ul>
+    <div class="rail-heading mono heading-with-count" id="marks-heading"><span>MARKS</span><span>COUNTRIES</span></div>
+    <ul class="key-list mark-list" id="mark-list"></ul>
+    <div class="rail-heading mono">CATEGORIES</div>
+    <p class="rail-note">Pick one to colour the map by it alone. The number is how many countries have an entry in it. An open one also lists its sources.</p>
+    <ul class="category-tabs" id="category-list"></ul>
+  </aside>
+
+  <!-- Right panel: overview, a category, a country, or the Isrl card -->
+  <section id="detail-panel"></section>
+
+  <!-- Over the map -->
+  <div id="zoom-controls">
+    <button data-zoom="in" aria-label="Zoom in">+</button>
+    <button data-zoom="out" aria-label="Zoom out">−</button>
+    <button data-zoom="reset" aria-label="Reset view">◎</button>
+  </div>
+  <div id="small-states"></div>
+  <div id="layer-tabs" class="mono">
+    <button data-layer="posture" class="active" title="Action and complicity together: the full picture">OVERALL</button>
+    <button data-layer="action" title="What each country has done about Isrl’s conduct">ACTION</button>
+    <button data-layer="complicity" title="What each country supplies to Isrl or shields it from">COMPLICITY</button>
+    <button data-layer="recognition" title="Whether the country recognises the State of Palestine">RECOGNITION</button>
+    <button data-layer="gap" title="Where recognition and conduct disagree">WORDS VS DEEDS</button>
+  </div>
+
+  <!-- Phones: the key strip, the selection card and the bottom tab bar (the stylesheet hides them on wider windows) -->
+  <ul id="key-strip" aria-label="Key"></ul>
+  <div id="selection-card" hidden></div>
+  <nav id="tab-bar" aria-label="Pages">
+    <button data-screen="map" class="active">Map</button>
+    <button data-screen="explore">Explore</button>
+    <button data-screen="detail">Details</button>
+    <button data-screen="index">Countries</button>
+    <button data-screen="method">How it works</button>
+  </nav>
+
+  <!-- Full-page views -->
+  <section id="index-view" class="page-overlay" hidden></section>
+  <section id="method-view" class="page-overlay" hidden></section>
+</div>
+
+<!-- The passphrase card of the published page (src/js/unlock.js). Hidden when the page carries its data in plain. -->
+<div id="lock-card" hidden>
+  <form>
+    <div class="logo">ACCOUNTABILITY<i>.</i>MAP</div>
+    <p>This prototype is private. Type the passphrase you were given to open it.</p>
+    <input type="password" name="passphrase" aria-label="Passphrase" placeholder="Passphrase" autocomplete="current-password" spellcheck="false">
+    <button type="submit">Open</button>
+    <div class="message" role="alert"></div>
+  </form>
+</div>
+
+<script type="application/json" id="app-data">/*__DATA__*/</script>
+<script>
+/*__JS__*/
+</script>
+</body>
+</html>

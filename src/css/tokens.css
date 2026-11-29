@@ -1,0 +1,91 @@
+/* Design tokens. Every colour, size, space, radius, shadow and stacking level used by the page is defined here and read through var(). */
+:root {
+  color-scheme: light;
+
+  /* ── Brand ─ PIPD's own stylesheets (thepipd.com, read 28 Nov 2026): theme purple, map-plugin coral, violet message box ── */
+  --purple: #3B215B;
+  --violet: #8D6DC4;
+  --lav-bg: #F0ECF7;
+  --coral:  #FF6F69;
+
+  /* ── Surfaces, ink and lines ── */
+  --bg:     #FFFFFF;
+  --canvas: #FBFAFD;
+  --ink:    #2A2A2A;
+  --head:   var(--purple);
+  --mute:   #625B70;
+  --dim:    #766F84;
+  --line:   #E6E1EF;
+  --line2:  #CFC6E2;
+  --grat:   #EFEBF5;
+  --flag:   #8A5A00;   /* needs validating */
+  --cp:     #975121;   /* complicity, chosen by the project lead */
+
+  /* ── Data colours: the map's coding. The page palette above must never recolour these. The script reads them with T('name').
+        Action runs cold to hot: pale blue (votes only), blue (level 1), amber (2), red (3). Complicity is brown, light to deep by level.
+        Recognition is green or red, as in the team's workbook. -lo = narrow breadth, -hi = wide breadth, plain = legend swatch. ── */
+  --c-off:   #EEF0F3;  --c-none:  #DEE1E6;
+  --c-words: #BFD3F1;  --c-wordslo: #CCDDF5;  --c-wordshi: #B2CBEE;
+  --c-t1:    #5A9CF0;  --c-t1lo:    #80B3F5;  --c-t1hi:    #4585E4;
+  --c-t2:    #E8A63E;  --c-t2lo:    #EAB850;  --c-t2hi:    #F08A22;
+  --c-t3:    #E2452F;  --c-t3lo:    #EA5A38;  --c-t3hi:    #A8101D;
+  --k-post:  var(--cp);
+  --k-t1:    #EBD6BF;  --k-t1lo:    #F2E2D1;  --k-t1hi:    #E9D0B6;
+  --k-t2:    #D1A274;  --k-t2lo:    #DDB78E;  --k-t2hi:    #C9915A;
+  --k-t3:    var(--cp); --k-t3lo:   #B2602B;  --k-t3hi:    #7C4217;
+  --r-yes:   #2C8A5F;  --r-yes-text: #1F7A50;  --r-no: #A8433A;  --r-gap: #6FB98F;
+
+  /* ── Derived tints, mixed from the tokens above instead of repeating rgba() values ── */
+  --ring:        color-mix(in srgb, var(--purple) 20%, transparent);   /* the thin ring around a colour swatch */
+  --ring-soft:   color-mix(in srgb, var(--purple) 16%, transparent);
+  --glass:       color-mix(in srgb, var(--bg) 95%, transparent);
+  --glass-canvas: color-mix(in srgb, var(--canvas) 90%, transparent);
+  --shadow-ring: inset 0 0 0 1px var(--ring);
+  --shadow-chip: 0 1px 4px color-mix(in srgb, var(--purple) 12%, transparent);
+  --shadow-pop:  0 8px 24px color-mix(in srgb, var(--purple) 14%, transparent);
+  --hairline:        1px solid var(--line);
+  --hairline-strong: 1px solid var(--line2);
+
+  /* ── Type ── */
+  --font-sans: "Hanken Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --tracking-caps: .14em;
+  --fs-9: 9px;  --fs-9p5: 9.5px;  --fs-10: 10px;  --fs-10p5: 10.5px;  --fs-11: 11px;  --fs-11p5: 11.5px;  --fs-12: 12px;  --fs-12p5: 12.5px;
+  --fs-13: 13px;  --fs-13p5: 13.5px;  --fs-14: 14px;  --fs-14p5: 14.5px;  --fs-15: 15px;  --fs-16: 16px;  --fs-16p5: 16.5px;
+  --fs-21: 21px;  --fs-22: 22px;  --fs-28: 28px;  --fs-36: 36px;  --fs-38: 38px;  --fs-40: 40px;  --fs-45: 45px;  --fs-46: 46px;
+
+  /* ── Shape and motion ── */
+  --radius-pill: 999px;  --radius-card: 10px;  --radius-field: 6px;
+  --dur-fast: .12s;
+  --dur-base: .15s;
+
+  /* ── Layout metrics. The script reads these too (freeArea, label placement), so the numbers exist once. ── */
+  --rail-w: 262px;
+  --panel-w: 430px;
+  --topbar-h: 100px;   /* the solid strip behind the top bar, and where the right panel starts */
+  --stage-top: 104px;  /* where the map and the left rail start */
+  --map-center-x: calc(var(--rail-w) + (100vw - var(--rail-w) - var(--panel-w)) / 2);   /* the middle of the map area, between the two side panels */
+  --stage-bottom: 32px;       /* the margin kept under the map and the small-countries box */
+  --stage-bleed-start: 56px;  /* the map may slide this far under the left rail ... */
+  --stage-bleed-end: 66px;    /* ... and under the right panel */
+  --stage-min-w: 520px;
+  --stage-min-h: 300px;
+  --tabbar-h: 0px;            /* phones only: the bottom tab bar and the key strip above it */
+  --keystrip-h: 0px;
+  --tile-w: 34px;  --tile-h: 22px;  --tile-gap: 3px;   /* the small-countries tiles */
+  --overlay-pad: 30px;        /* padding of the full-page views; their sticky table header sits this far up */
+  @media (width <= 1180px) { --rail-w: 230px; --panel-w: 380px; }
+  @media (width <= 900px) {   /* phones and small tablets: one screen at a time (see components/mobile.css), no side panels */
+    --rail-w: 0px; --panel-w: 0px; --topbar-h: 112px; --stage-top: 112px;
+    --tabbar-h: 54px; --keystrip-h: 44px;
+    --stage-bottom: calc(var(--tabbar-h) + var(--keystrip-h) + 10px);
+    --stage-bleed-start: 0px; --stage-bleed-end: 0px; --stage-min-w: 0px; --stage-min-h: 120px;
+    --tile-w: 40px;  --tile-h: 28px;
+    --overlay-pad: 16px;
+  }
+  @media (width <= 900px) and (height <= 500px) { --topbar-h: 84px; --stage-top: 84px; --tabbar-h: 46px; --keystrip-h: 0px }   /* a phone on its side: less chrome, no key strip (Explore has the key) */
+
+  /* ── Stacking order ── */
+  --lock-blur: 14px;   /* how blurred the preview is behind the lock card */
+  --z-map: 0;  --z-chips: 2;  --z-ui: 5;  --z-side: 10;  --z-float: 12;  --z-overlay: 30;  --z-bar: 40;  --z-pop: 50;  --z-lock: 60;
+}
