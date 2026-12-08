@@ -215,12 +215,15 @@ function methodCoverageSection() {
 }
 
 function methodSourcesSection() {
-  const sources = appData.sources.map(src => `<li>${esc(src.label)} ${sourceLink(src.url, 'Link')}</li>`).join('');
   return [
     heading('Where the data comes from'),
-    paragraph('The scores come from the tracker, UN voting records and trade figures. Public sources are added on top:'),
-    `<ul class="notes-list">${sources}</ul>`,
-    paragraph('The Israel card has its own sources.'),
+    paragraph('The map is built from two of the team’s own files:'),
+    '<ul class="notes-list">'
+      + '<li><b>The Accountability Index (v1):</b> the action scores, and the text behind each one.</li>'
+      + '<li><b>The Recognition, Accountability, and Complicity tracker:</b> recognition of Palestine, UN General Assembly votes, '
+      + 'trade figures for 2024 and the notes behind the complicity entries.</li></ul>',
+    paragraph('A few entries and two corrections are not from these files. They come from public sources (for example SIPRI, UN Comtrade and '
+      + 'news reports) and are linked where they appear. The Israel card has its own sources.'),
   ].join('');
 }
 

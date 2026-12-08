@@ -2,7 +2,7 @@
  * The page's state and the rules that turn the dataset and that state into colours, marks and key entries.
  * loadDataset() is called once, by startApp(). The dataset (`appData`) has this shape. Levels are whole numbers 0 to 3; shares and breadths run from 0 to 1.
  *
- *   mapSize {width, height} | graticulePath, spherePath (SVG paths) | outlines | states | subject | sources | trackerLinks
+ *   mapSize {width, height} | graticulePath, spherePath (SVG paths) | outlines | states | subject | trackerLinks
  *
  *   outlines[]  name, path, width, height, labelX, labelY (where the label hangs), and one of:
  *               state (the scored state it is) | partOf (a territory: takes that state's colour) | isSubject (the subject of the index: not scored)
@@ -15,7 +15,6 @@
  *               complicity     {Military, Economic, "Political cover", "Weapons-law"}, each {tier, entries[]}:
  *                              type, typeLabel, tier, stage, counts ("yes" enters the score), evidence (conf | rep | claim), flag, text, url, why
  *   subject     the Israel card: [{heading, items: [{text (HTML), links: [{url, text}]}]}]
- *   sources     public sources listed on "How it works": [{label, url}]
  *   trackerLinks  links the team attached in the tracker, by category: {"p:Military": [[state, url], ...], "c:Economic": [...]}
  */
 'use strict';
