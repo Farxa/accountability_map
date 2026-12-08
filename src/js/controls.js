@@ -104,8 +104,8 @@ function runSearch() {
     .slice(0, 7);
   let html = hits.map((state, i) =>
     `<button data-state="${esc(state.name)}" class="${i === 0 ? 'active' : ''}"><i style="background:${swatchOf(postureOf(state))}"></i>${esc(state.name)}</button>`).join('');
-  if ('occupied palestine (isrl)'.includes(text)) {
-    html += '<button data-subject="1"><i class="subject-dot"></i>Occupied Palestine (Isrl) · subject of the index</button>';
+  if ('occupied palestine (israel)'.includes(text)) {
+    html += '<button data-subject="1"><i class="subject-dot"></i>Occupied Palestine (Israel) · subject of the index</button>';
   }
   results.innerHTML = html;
   results.style.display = html ? 'block' : 'none';
@@ -161,7 +161,7 @@ function setupControls() {
     refresh();
   });
 
-  // The right panel: a category link on the Isrl card, a state name, the close button.
+  // The right panel: a category link on the Israel card, a state name, the close button.
   $('#detail-panel').addEventListener('click', e => {
     const categoryLink = e.target.closest('[data-category]');
     if (categoryLink) {

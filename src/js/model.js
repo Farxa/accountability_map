@@ -9,12 +9,12 @@
  *               | label (a fixed hover label) | note (why it is not scored)
  *   states[]    name, recognised (year or ""), groups, isTile (also shown as a tile), posture (the colour category), net (-100 to 100),
  *               actionTier, actionBreadth, actionNeedsValidating, votesOnly, supportShare, againstShare,
- *               complicityTier, complicityBreadth, complicityNeedsValidating, trade {isrlImports, isrlExports} (USD, 2024),
+ *               complicityTier, complicityBreadth, complicityNeedsValidating, trade {israelImports, israelExports} (USD, 2024),
  *               actions[]      category, v1Tier (the team's score), tier (what counts; null for Subnational), reason, reasonKind
  *                              (rule | flag | source), reasonUrl, flag, text (verbatim tracker text)
  *               complicity     {Military, Economic, "Political cover", "Weapons-law"}, each {tier, entries[]}:
  *                              type, typeLabel, tier, stage, counts ("yes" enters the score), evidence (conf | rep | claim), flag, text, url, why
- *   subject     the Isrl card: [{heading, items: [{text (HTML), links: [{url, text}]}]}]
+ *   subject     the Israel card: [{heading, items: [{text (HTML), links: [{url, text}]}]}]
  *   sources     public sources listed on "How it works": [{label, url}]
  *   trackerLinks  links the team attached in the tracker, by category: {"p:Military": [[state, url], ...], "c:Economic": [...]}
  */
@@ -35,7 +35,7 @@ const ui = {
   layer: 'posture',        // which view of the map (LAYERS)
   category: null,          // index into CATEGORIES when one is picked, else null
   selected: null,          // name of the selected state
-  subjectOpen: false,      // the Isrl card is open
+  subjectOpen: false,      // the Israel card is open
   hovered: null,           // the outline under the pointer
   highlight: null,         // id of the key entry that is clicked to highlight
   markFlagged: false,      // only states that need validating are lit
@@ -159,7 +159,7 @@ function legendItems() {
     case 'gap':
       return [
         {id: 'A', label: 'Recognises, but supplies', colour: token('k-post'), test: recognisesButSupplies,
-          desc: 'Supplies or shields Isrl at a significant level or higher'},
+          desc: 'Supplies or shields Israel at a significant level or higher'},
         {id: 'B', label: 'Recognises, but little else', colour: RECOGNISES_BUT_LITTLE_COLOUR, test: recognisesButLittle,
           desc: 'Rhetorical at most, nothing significant supplied'},
         {id: 'C', label: 'Does not recognise, but acts', colour: token('c-t2'), test: actsButDoesNotRecognise,

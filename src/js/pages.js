@@ -9,9 +9,9 @@ const TABLE_COLUMNS = [
   {key: 'name', title: 'COUNTRY'},
   {key: 'posture', title: 'OVERALL', hint: 'What the colour on the map shows: action and complicity together'},
   {key: 'action', title: 'ACTION', hint: 'The strongest level of action the country has taken'},
-  {key: 'complicity', title: 'COMPLICITY', hint: 'The strongest level of support it gives Isrl'},
+  {key: 'complicity', title: 'COMPLICITY', hint: 'The strongest level of support it gives Israel'},
   {key: 'net', title: 'NET SCORE', hint: 'Action minus complicity, from −100 to +100'},
-  {key: 'trade', title: 'TRADE 2024', hint: 'Trade with Isrl in 2024, both directions together'},
+  {key: 'trade', title: 'TRADE 2024', hint: 'Trade with Israel in 2024, both directions together'},
   {key: 'against', title: 'UN VOTES AGAINST',
     hint: 'Share of its recorded votes on the tracked UN General Assembly resolutions that were votes against'},
   {key: 'recognised', title: 'RECOGNISED', hint: 'The year it recognised the State of Palestine'},
@@ -43,7 +43,7 @@ function renderIndex() {
   };
   $('#index-view').innerHTML = [
     '<h2>All countries</h2>',
-    '<p class="lead">Every country: the overall picture on the map, the strongest action it has taken, and the strongest support it gives Isrl. '
+    '<p class="lead">Every country: the overall picture on the map, the strongest action it has taken, and the strongest support it gives Israel. '
       + 'The net score is action minus complicity, from −100 to +100. Click a column to sort, a row to open the country. '
       + 'Hover a column name to see what it means.</p>',
     '<div class="index-filter-bar"><input id="index-filter" aria-label="Filter the table by country name" placeholder="FILTER COUNTRIES…" autocomplete="off">'
@@ -161,17 +161,17 @@ function methodActionSection() {
 
 function methodComplicitySection() {
   return [
-    heading('Complicity: what a country supplies to Isrl'),
+    heading('Complicity: what a country supplies to Israel'),
     paragraph('Four categories, each scored 0 to 3: arms and security supply, economic and financial ties, political and diplomatic cover, '
       + 'and nuclear and banned weapons. A country’s level is its strongest counted entry: 1 minor, 2 significant, 3 major '
       + '(the codebook’s soft, material and structural). Every entry is categorised and shows whether it counts and why. '
       + 'How widely a country supplies across the four only deepens the colour inside a level.'),
     methodTable(['LEVEL', 'NAME', 'EXAMPLES'], [
       ['3', dot(token('k-t3')) + 'Major',
-        'Dominant arms supplier (20%+ of Isrl’s arms imports); purchases from Isrli arms firms of $500M+; energy supply deals; '
+        'Dominant arms supplier (20%+ of Israel’s arms imports); purchases from Israeli arms firms of $500M+; energy supply deals; '
         + 'vetoes, blocking sanctions, ICC withdrawal.'],
       ['2', dot(token('k-t2')) + 'Significant',
-        'Purchases from Isrli arms firms of $50M+; deliveries since Oct 2023 of EUR 20M+; F-35 supply chain; '
+        'Purchases from Israeli arms firms of $50M+; deliveries since Oct 2023 of EUR 20M+; F-35 supply chain; '
         + 'arms licences, training, transit, finance, lobbying.'],
       ['1', dot(token('k-t1')) + 'Minor',
         'Free-trade agreement; trade of $1B+ in a year; UN votes against on 10%+ of recorded votes; visits, caucuses, talks, small deliveries.'],
@@ -207,8 +207,8 @@ function methodCoverageSection() {
       + 'Greenland and the Faroe Islands are Denmark, New Caledonia and French Polynesia are France, Hong Kong is China, and so on '
       + '. '
       + `${awaitingCoding.slice(0, -1).join(', ')} and ${awaitingCoding[awaitingCoding.length - 1]} are disputed or only partly recognised. `
-      + 'They are drawn but not scored. Isrl is the subject of the index and is not scored; '
-      + 'the map names it Occupied Palestine (Isrl). The West Bank and the Gaza Strip are named West Bank - Occupied Palestine and '
+      + 'They are drawn but not scored. Israel is the subject of the index and is not scored; '
+      + 'the map names it Occupied Palestine (Israel). The West Bank and the Gaza Strip are named West Bank - Occupied Palestine and '
       + 'Gaza Strip - Occupied Palestine, and are not scored either.'),
     paragraph('The EU and other blocs are not in the data. States too small to see appear as tiles. Borders are Natural Earth 1:50m, not edited.'),
   ].join('');
@@ -220,7 +220,7 @@ function methodSourcesSection() {
     heading('Where the data comes from'),
     paragraph('The scores come from the tracker, UN voting records and trade figures. Public sources are added on top:'),
     `<ul class="notes-list">${sources}</ul>`,
-    paragraph('The Isrl card has its own sources.'),
+    paragraph('The Israel card has its own sources.'),
   ].join('');
 }
 
@@ -237,8 +237,8 @@ function methodAdjustmentsSection() {
 function renderMethod() {
   $('#method-view').innerHTML = [
     '<div class="method-page"><h2>How it works</h2>',
-    '<p class="lead">Every country gets two scores. <b>Action</b> is what it has done about Isrl’s conduct. <b>Complicity</b> is what it supplies '
-      + 'to Isrl or shields it from. The colour on the map shows both.</p>',
+    '<p class="lead">Every country gets two scores. <b>Action</b> is what it has done about Israel’s conduct. <b>Complicity</b> is what it supplies '
+      + 'to Israel or shields it from. The colour on the map shows both.</p>',
     methodActionSection(),
     methodComplicitySection(),
     methodColourSection(),

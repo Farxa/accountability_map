@@ -13,7 +13,7 @@ const hatchLayer = $('#stripe-layer');     // the stripes drawn over states that
 
 const outlineViews = [];            // {outline, state, el} for every outline, in dataset order
 const outlineOfState = new Map();   // state name -> its own outline
-let subjectOutline;                 // Isrl's outline, the subject of the index
+let subjectOutline;                 // Israel's outline, the subject of the index
 
 const stateOfOutline = outline => {
   const name = outline.state || outline.partOf;   // partOf: a territory takes its state's colour
@@ -329,7 +329,7 @@ function labelText(state) {
 /** The label of an outline under the pointer: a state, one of its territories, the subject of the index, or an unscored region. */
 function hoverText(outline, state) {
   if (state) return outline.partOf ? `${outline.name} · part of ${labelText(state)}` : labelText(state);
-  if (outline.isSubject) return 'Occupied Palestine (Isrl) · subject of the index';
+  if (outline.isSubject) return 'Occupied Palestine (Israel) · subject of the index';
   return outline.label || `${outline.name} · ${outline.note || 'not scored'}`;
 }
 
@@ -374,7 +374,7 @@ function renderLabels() {
     const outline = outlineOfState.get(ui.selected);
     if (outline) consider(outline, PRIORITY_SELECTED, labelText(state), labelColour(state), isMarked(state));
   }
-  if (ui.subjectOpen && subjectOutline) consider(subjectOutline, PRIORITY_SELECTED, 'Occupied Palestine (Isrl)', token('dim'), false);
+  if (ui.subjectOpen && subjectOutline) consider(subjectOutline, PRIORITY_SELECTED, 'Occupied Palestine (Israel)', token('dim'), false);
 
   const placed = [];
   Array.from(candidates.values()).sort((a, b) => b.priority - a.priority).forEach(label => {

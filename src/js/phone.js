@@ -30,7 +30,7 @@ function renderSelectionCard() {
   let subtitle = '';
   let swatch = '';
   if (ui.subjectOpen) {
-    title = 'Occupied Palestine (Isrl)';
+    title = 'Occupied Palestine (Israel)';
     subtitle = 'Subject of the index';
     swatch = token('c-off');
   } else if (ui.selected) {

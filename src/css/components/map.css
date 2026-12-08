@@ -13,7 +13,7 @@
 .outline {
   stroke: var(--bg); stroke-width: .6px; vector-effect: non-scaling-stroke; cursor: pointer; transition: opacity var(--dur-base);
   &.not-scored         { cursor: default }                                                  /* not scored */
-  &.is-subject { stroke: var(--violet); stroke-width: 1px }                         /* Isrl: the subject of the index */
+  &.is-subject { stroke: var(--violet); stroke-width: 1px }                         /* Israel: the subject of the index */
   &.dimmed        { opacity: .2 }
   &.marked         { stroke: var(--purple); stroke-width: 1px; stroke-dasharray: 3 2 } /* needs validating */
   &:hover      { stroke: var(--purple); stroke-width: 1.2px; stroke-dasharray: none }

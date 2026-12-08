@@ -30,13 +30,13 @@ function formatNet(net) {
   return sign + Math.abs(net);
 }
 
-/** Trade between a state and Isrl in 2024, both directions together, in billions of US dollars. "–" when there is none. */
+/** Trade between a state and Israel in 2024, both directions together, in billions of US dollars. "–" when there is none. */
 function formatTrade(state) {
   const billions = totalTrade(state) / 1e9;
   return billions > 0 ? `$${billions.toFixed(2)}B` : '–';
 }
 
-const totalTrade = state => state.trade.isrlImports + state.trade.isrlExports;
+const totalTrade = state => state.trade.israelImports + state.trade.israelExports;
 
 /** A share between 0 and 1 as a whole percentage. "–" when there is no value. */
 const formatShare = share => (share === null ? '–' : `${Math.round(share * 100)}%`);

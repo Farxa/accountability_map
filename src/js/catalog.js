@@ -5,7 +5,7 @@
 'use strict';
 
 /*
- * A category records either what a state has done about Isrl's conduct (DONE) or what it supplies to Isrl (SUPPLIED).
+ * A category records either what a state has done about Israel's conduct (DONE) or what it supplies to Israel (SUPPLIED).
  * The two letters are also the prefixes of dataset.trackerLinks keys ("p:Military") and the classes of the rail's category tabs.
  */
 const DONE = 'p';
@@ -17,7 +17,7 @@ const COMPLICITY_CATEGORIES = ['Military', 'Economic', 'Political cover', 'Weapo
 /** The ten categories, in the order of their `data-index` index. `tabIndent` staggers the tabs in the rail (px). */
 const CATEGORIES = [
   {kind: DONE, category: 'Military', label: 'Military', tabIndent: 0,
-    desc: 'Arms embargoes and export halts, licence suspensions, ending contracts with Isrli arms firms, refusing arms shipments at ports.'},
+    desc: 'Arms embargoes and export halts, licence suspensions, ending contracts with Israeli arms firms, refusing arms shipments at ports.'},
   {kind: DONE, category: 'Economic', label: 'Economic', tabIndent: 34,
     desc: 'Trade halts, settlement-goods bans, divestment, boycotts, cancelled energy deals, public procurement bans.'},
   {kind: DONE, category: 'Diplomatic', label: 'Diplomatic', tabIndent: 12,
@@ -27,13 +27,13 @@ const CATEGORIES = [
   {kind: DONE, category: 'Accountability', label: 'Accountability', tabIndent: 16,
     desc: 'ICJ and ICC action, settler sanctions, universal jurisdiction.'},
   {kind: SUPPLIED, category: 'Military', label: 'Arms supply', tabIndent: 22,
-    desc: 'Arms exports and licences, purchases from Isrli arms firms, co-production, training, transit, intelligence and cyber.'},
+    desc: 'Arms exports and licences, purchases from Israeli arms firms, co-production, training, transit, intelligence and cyber.'},
   {kind: SUPPLIED, category: 'Economic', label: 'Economic ties', tabIndent: 4,
     desc: 'Energy deals, financial roles, free-trade agreements and trade of $1B or more.'},
   {kind: SUPPLIED, category: 'Political cover', label: 'Political cover', tabIndent: 28,
     desc: 'UN votes against, vetoes, blocking sanctions, ICC non-cooperation, lobbying, visits, obstruction of aid.'},
   {kind: SUPPLIED, category: 'Weapons-law', label: 'Nuclear weapons', tabIndent: 10,
-    desc: 'Supplying or financing nuclear-capable platforms, and voting against resolutions on Isrl’s nuclear status. '
+    desc: 'Supplying or financing nuclear-capable platforms, and voting against resolutions on Israel’s nuclear status. '
       + 'Weapons banned or restricted by treaty count here too; no state is recorded for them.'},
   {kind: DONE, category: 'Subnational', label: 'Subnational', tabIndent: 6, note: 'not counted',
     desc: 'City, regional and council-level measures. They do not colour a country.'},
@@ -78,10 +78,10 @@ const COMPLICITY_HEADINGS = {
  */
 const POSTURES = [
   {key: 'complicit', label: 'Complicit', colour: token('k-post'),
-    desc: 'Supplies or shields Isrl more than it acts (significant or major)'},
+    desc: 'Supplies or shields Israel more than it acts (significant or major)'},
   {key: 'mixed', label: 'Acts, but also supplies', colour: token('c-t2'),
     background: `repeating-linear-gradient(45deg,${token('c-t2')} 0 4px,${token('k-post')} 4px 7px)`,
-    desc: 'Takes real action and also supplies Isrl: both significant or higher'},
+    desc: 'Takes real action and also supplies Israel: both significant or higher'},
   {key: 't3', label: 'Structural action', colour: token('c-t3'),
     desc: 'Embargo, trade halt, cut ties or a court case; nothing significant supplied'},
   {key: 't2', label: 'Concrete but limited', colour: token('c-t2'),
@@ -97,8 +97,8 @@ const swatchOf = posture => posture.background || posture.colour;
 const ACTION_BANDS = POSTURES.filter(p => ['t3', 't2', 't1', 'words', 'none'].includes(p.key));
 
 const POSTURE_LINES = {
-  complicit: 'supplies or shields Isrl more than it acts',
-  mixed: 'takes real action and also supplies Isrl',
+  complicit: 'supplies or shields Israel more than it acts',
+  mixed: 'takes real action and also supplies Israel',
   t3: 'nothing significant supplied',
   t2: 'nothing significant supplied',
   t1: 'statements and condemnations only',

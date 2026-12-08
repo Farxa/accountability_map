@@ -1,5 +1,5 @@
 /*
- * The right panel: what is shown depends on the selection. In order of precedence it is the Isrl card, a country's page,
+ * The right panel: what is shown depends on the selection. In order of precedence it is the Israel card, a country's page,
  * a category's page, or the overview. On a phone the panel is the "Details" screen.
  */
 'use strict';
@@ -30,7 +30,7 @@ function layerNote() {
       return '<p><b>Action.</b> The strongest measure a country has in force, ignoring complicity. Colour runs cold to hot: '
         + 'pale blue is votes only, blue is rhetorical, amber is concrete but limited, red is structural action.</p>';
     case 'complicity':
-      return '<p><b>Complicity.</b> The strongest support a country gives Isrl: arms, economic ties, political cover, nuclear and banned weapons. '
+      return '<p><b>Complicity.</b> The strongest support a country gives Israel: arms, economic ties, political cover, nuclear and banned weapons. '
         + 'Minor is light (visits, talks, trade, UN votes against), significant is real, practical support (licences, purchases, training, finance), '
         + 'major is core (dominant arms supplier, vetoes, energy deals). Lighter brown is minor, deeper brown is major. '
         + 'Each entry is categorised and sourced on the country page.</p>';
@@ -38,12 +38,12 @@ function layerNote() {
       return '<p><b>Recognition.</b> Green if a country recognises Palestine, red if not, as in the current workbook. '
         + 'It records a statement, not an action or a supply.</p>';
     case 'gap':
-      return '<p><b>Words vs deeds.</b> Where recognition misleads. <b class="text-complicity">Brown</b>: recognises Palestine but supplies Isrl '
+      return '<p><b>Words vs deeds.</b> Where recognition misleads. <b class="text-complicity">Brown</b>: recognises Palestine but supplies Israel '
         + 'at a significant level or higher. <b class="text-recognises">Green</b>: recognises, but little else. '
         + '<b class="text-marked">Amber or red</b>: does not recognise but acts.</p>';
     default:
       return '<p>Each country is coloured by <b>what it does and what it supplies</b>. <b class="text-complicity">Brown</b> means it supplies or shields '
-        + 'Isrl more than it acts. <b>Stripes</b> mean it acts but also supplies. Otherwise the colour is the strongest action, from cold to hot: '
+        + 'Israel more than it acts. <b>Stripes</b> mean it acts but also supplies. Otherwise the colour is the strongest action, from cold to hot: '
         + 'pale blue for votes only, blue for rhetorical, amber for concrete but limited, red for structural action.</p>';
   }
 }
@@ -61,13 +61,13 @@ function overviewHTML() {
     '<div class="figures">',
     figure(recognising.length, `of the ${states.length} countries recognise Palestine.`, 'figure--recognition'),
     figure(acted, `of those ${recognising.length} have also taken concrete or structural action.`, 'figure--recognition'),
-    figure(supplying, `of those ${recognising.length} also supply or shield Isrl in a significant or major way.`),
-    figure(supplyingAll, `of all ${states.length} countries supply or shield Isrl in a significant or major way, recognising Palestine or not. `
+    figure(supplying, `of those ${recognising.length} also supply or shield Israel in a significant or major way.`),
+    figure(supplyingAll, `of all ${states.length} countries supply or shield Israel in a significant or major way, recognising Palestine or not. `
       + `${supplyingMajor} do so at the major level (a leading arms supplier, a UN veto, an energy deal).`),
     '</div>',
     `<hr><div class="panel-body">${layerNote()}`,
     '<p>A <b>dashed outline</b> marks a country that needs validating: its strongest entry is a pledge not yet carried out, a claim that practice '
-      + 'contradicts, or a source still to verify. Click Occupied Palestine (Isrl) on the map for the treaty and weapons record.</p>',
+      + 'contradicts, or a source still to verify. Click Occupied Palestine (Israel) on the map for the treaty and weapons record.</p>',
     '<p>Pick a category on the left, or click any country. Press <b>/</b> to search.</p></div>',
   ].join('');
 }
@@ -90,7 +90,7 @@ function categoryHTML(index) {
     category.category === 'Subnational'
       ? '<p class="fine-print">Not counted toward a country’s colour.</p>' : '',
     category.category === 'Weapons-law'
-      ? '<p class="fine-print">Only sourced, dated acts by countries are scored here. Click Occupied Palestine (Isrl) on the map for the treaty and weapons record these entries refer to.</p>' : '',
+      ? '<p class="fine-print">Only sourced, dated acts by countries are scored here. Click Occupied Palestine (Israel) on the map for the treaty and weapons record these entries refer to.</p>' : '',
     [3, 2, 1].map(level => atLevel(level).length
       ? `<div class="mono muted small-heading">${names[level].toUpperCase()} · ${atLevel(level).length}</div><p class="state-list">${stateLinks(level)}</p>` : '').join(''),
   ].join('');
@@ -155,7 +155,7 @@ function stateHTML(state) {
     `<div class="section-heading"><b>Action</b><span class="mono">MEASURES TAKEN · LEVEL ${state.actionTier} OF 3</span></div>`,
     state.actions.map(actionBlockHTML).join(''),
     `<div class="section-heading complicity"><b>Complicity</b><span class="mono">SUPPORT GIVEN · LEVEL ${state.complicityTier} OF 3</span></div>`,
-    `<div class="exposure-figures mono"><span>TRADE WITH ISRL 2024 <b>${formatTrade(state)}</b></span>` +
+    `<div class="exposure-figures mono"><span>TRADE WITH ISRAEL 2024 <b>${formatTrade(state)}</b></span>` +
       `<span>UN VOTES AGAINST <b>${formatShare(state.againstShare)}</b></span><span>UN VOTES IN FAVOUR <b>${formatShare(state.supportShare)}</b></span></div>`,
     COMPLICITY_CATEGORIES.map(category => complicityBlockHTML(state, category)).join(''),
   ].join('');
@@ -163,13 +163,13 @@ function stateHTML(state) {
 
 /* ---------------- the subject of the index ---------------- */
 
-/** The Isrl card. Its sections and sources are research text, so they come from the dataset (appData.subject). */
+/** The Israel card. Its sections and sources are research text, so they come from the dataset (appData.subject). */
 function subjectHTML() {
   const item = entry => `<div class="card-item">${entry.text}${entry.links.length ? '<br>' + entry.links.map(l => sourceLink(l.url, l.text)).join('') : ''}</div>`;
   return [
     '<div class="panel-header mono"><span>SUBJECT OF THE INDEX</span><button class="back-button mono" data-action="close">← OVERVIEW</button></div>',
-    '<h1 class="page-title page-title--small">Occupied Palestine (Isrl).</h1>',
-    '<p class="subtitle">The subject of the index. Not scored: the index scores what other countries do about Isrl’s conduct, and what they supply to it.</p>',
+    '<h1 class="page-title page-title--small">Occupied Palestine (Israel).</h1>',
+    '<p class="subtitle">The subject of the index. Not scored: the index scores what other countries do about Israel’s conduct, and what they supply to it.</p>',
     '<div class="subject-card">',
     appData.subject.map(section => `<h3 class="mono">${section.heading}</h3>` + section.items.map(item).join('')).join(''),
     '</div><div class="card-footer mono">SOURCES ARE LINKED · LEGAL CHARACTERISATIONS ARE THOSE OF THE SOURCES</div>',

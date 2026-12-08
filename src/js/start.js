@@ -7,7 +7,7 @@
  * The page can be opened at a state of the page by an address like
  *   #layer=gap&state=Spain&cat=5&view=index&hl=complicity&flag=1&subject=1&screen=explore
  * layer: one of LAYERS; cat: index into CATEGORIES; state: a state name; hl: id of a key entry to highlight; flag=1: only marked states;
- * subject=1: the Isrl card; view: index | method; screen: a phone's page of the map view (map | explore | detail).
+ * subject=1: the Israel card; view: index | method; screen: a phone's page of the map view (map | explore | detail).
  */
 function openFromAddress() {
   const params = new URLSearchParams(location.hash.replace(/^#/, ''));
